@@ -12,7 +12,7 @@ export NVM_DIR="$HOME/.nvm"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="robbyrussell"
+ZSH_THEME=""
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -125,3 +125,52 @@ alias zshconfig="code ~/.zshrc"
 # Github Aliases
 alias ghb="gh browse"
 alias ghpr="gh pr create --title"
+
+# ===================== Voltage terminal enhancements (Claude) =====================
+# Reversible: delete from here to the end marker. Backup at ~/.zshrc.bak
+
+# --- Starship prompt (takes over from the Oh My Zsh theme) ---
+export STARSHIP_CONFIG="$HOME/.config/starship.toml"
+eval "$(starship init zsh)"
+
+# --- zoxide: smarter cd. Use `z <partial-name>` to jump to a dir ---
+eval "$(zoxide init zsh)"
+
+# --- fzf: Ctrl-R (history), Ctrl-T (files), Alt-C (cd) — neon colors ---
+if command -v fzf >/dev/null 2>&1; then eval "$(fzf --zsh)"; fi
+export FZF_DEFAULT_OPTS="--height 50% --layout=reverse --border=rounded --color=fg:7,bg:-1,hl:6,fg+:15,bg+:0,hl+:2,info:5,prompt:5,pointer:5,marker:2,spinner:3,header:4,border:6"
+
+# --- eza: ls with Nerd Font icons + git status ---
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -lh --icons --git --group-directories-first'
+alias la='eza -lah --icons --git --group-directories-first'
+alias lt='eza --tree --level=2 --icons --group-directories-first'
+
+# --- bat: cat with neon syntax highlighting (pipe-safe) ---
+export BAT_THEME="Sublime Snazzy"
+alias cat='bat --paging=never'
+
+# --- zsh-autosuggestions: ghosted suggestion, accept with the Right arrow ---
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
+
+# --- zsh-syntax-highlighting (MUST be sourced last) — neon command colors ---
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[command]='fg=green,bold'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=green,bold'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=green,bold'
+ZSH_HIGHLIGHT_STYLES[function]='fg=green,bold'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=green,bold'
+ZSH_HIGHLIGHT_STYLES[path]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[globbing]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=yellow'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=yellow'
+ZSH_HIGHLIGHT_STYLES[command-substitution]='fg=magenta'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=magenta,bold'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red,bold'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=blue'
+
+# --- fastfetch welcome panel (interactive terminals only) ---
+if [[ -o interactive && -t 1 ]] && command -v fastfetch >/dev/null 2>&1; then fastfetch; fi
+# =================== end Voltage block ===================
