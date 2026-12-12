@@ -1,0 +1,39 @@
+# Voltage — neon "pill" Starship prompt (matches the status line).
+# Colors use named ANSI -> mapped by the Voltage terminal profile (guaranteed AAA).
+# Glyphs via \uXXXX so encoding is bulletproof. Caps:  (e0b6)  (e0b4)
+
+add_newline = true
+command_timeout = 1000
+
+format = "$directory$git_branch$git_status$nodejs$python$rust$golang$cmd_duration$line_break$character"
+
+[directory]
+truncation_length = 3
+truncation_symbol = "…/"
+format = "[](fg:cyan)[  $path ](fg:black bg:cyan bold)[](fg:cyan) "
+
+[git_branch]
+format = "[](fg:purple)[  $branch ](fg:black bg:purple bold)[](fg:purple) "
+
+[git_status]
+format = "([](fg:red)[ $all_status$ahead_behind ](fg:black bg:red bold)[](fg:red) )"
+
+[nodejs]
+format = "[](fg:green)[ $symbol$version ](fg:black bg:green bold)[](fg:green) "
+
+[python]
+format = "[](fg:blue)[ $symbol$version ](fg:black bg:blue bold)[](fg:blue) "
+
+[rust]
+format = "[](fg:red)[ $symbol$version ](fg:black bg:red bold)[](fg:red) "
+
+[golang]
+format = "[](fg:cyan)[ $symbol$version ](fg:black bg:cyan bold)[](fg:cyan) "
+
+[cmd_duration]
+min_time = 500
+format = "[](fg:yellow)[  $duration ](fg:black bg:yellow bold)[](fg:yellow) "
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
